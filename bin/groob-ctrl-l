@@ -5,6 +5,7 @@ active_class=$(hyprctl activewindow -j | jq -r '.class')
 echo "active_class=[$active_class]"
 if [[ "$active_class" == "firefox" ]]; then
 	echo "branch: wtype"
+	sleep 0.15
 	wtype -M ctrl -k l
 else
 	echo "branch: focus"
