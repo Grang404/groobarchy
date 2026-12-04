@@ -41,7 +41,7 @@ poppler-glib
 libgsf
 webp-pixbuf-loader
 nvtop
-nmaps
+nmap
 tcpdump
 pacman-contrib
 xorg-xhost
