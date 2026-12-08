@@ -32,10 +32,25 @@ hl.bind("SUPER + C", hl.dsp.window.close()) -- Close Window
 
 -- Navigate Windows
 
-hl.bind("CONTROL + J", hl.dsp.focus({ direction = "left" })) -- Move Focus Left
-hl.bind("CONTROL + K", hl.dsp.focus({ direction = "right" })) -- Move Focus Right
-hl.bind("CONTROL + H", hl.dsp.focus({ direction = "up" })) -- Move Focus Up
-hl.bind("CONTROL + L", hl.dsp.exec_cmd("groob-ctrl-l"))
+hl.bind("CONTROL + J", function()
+	hl.dispatch(hl.dsp.focus({ direction = "left" })) -- Move focus left
+	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
+
+hl.bind("CONTROL + K", function()
+	hl.dispatch(hl.dsp.focus({ direction = "right" })) -- Move Focus Right
+	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
+
+hl.bind("CONTROL + H", function()
+	hl.dispatch(hl.dsp.focus({ direction = "up" })) -- Move Focus Up
+	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
+
+hl.bind("CONTROL + L", function()
+	hl.dispatch(hl.dsp.exec_cmd("groob-ctrl-l")) -- Move Focus Down
+	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+end)
 
 -- Move Windows
 hl.bind("CONTROL + SHIFT + J", hl.dsp.window.move({ direction = "left" })) -- Move Window Left
