@@ -128,9 +128,6 @@ mkslug() {
     echo "$1" | tr '[:upper:]' '[:lower:]' | tr ' ' '_' | xargs mkdir
 }
 
-# Initialize zoxide
-eval "$(zoxide init zsh)"
-
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ -f "$HOME/.p10k.zsh" ]] && source "$HOME/.p10k.zsh"
 
