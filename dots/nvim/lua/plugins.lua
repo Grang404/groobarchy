@@ -154,6 +154,13 @@ require("lazy").setup({
 			map("<leader>f/", function()
 				builtin.live_grep({ grep_open_files = true, prompt_title = "Live Grep in Open Files" })
 			end, "[F]ind [/] in open files")
+			map("<leader>f.", function()
+				builtin.find_files({ hidden = true, file_ignore_patterns = { "^%.git/" } })
+			end, "[F]ind files incl. hidden [.]")
+			map("<leader>fq", builtin.quickfix, "[F]ind in [Q]uickfix list")
+			map("<leader>f:", builtin.command_history, "[F]ind [:] command history")
+			map("<leader>gf", builtin.git_files, "[G]it [F]iles")
+			map("<leader>gc", builtin.git_commits, "[G]it [C]ommits")
 		end,
 	},
 

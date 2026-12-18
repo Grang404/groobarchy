@@ -48,11 +48,10 @@ All keymaps are normal mode unless stated otherwise.
 | `<A-k>` | Window right |
 | `<A-h>` | Window down |
 | `<A-l>` | Window up |
-| `<A-Left>` / `<A-Right>` | Make the split narrower / wider |
+| `<A-Left>` / `<A-Right>` | Make the split wider / narrower |
 | `<A-Up>` / `<A-Down>` | Make the split taller / shorter |
 | `<leader>wq` | Close buffer and open the current directory |
-| `<leader>bn` | Next buffer |
-| `<leader>bp` | Previous buffer |
+| `]b` / `[b` | Next / previous buffer (Neovim default) |
 | `<leader>bd` | Delete the buffer but keep the split open |
 | `<leader>rr` | Run the current file (`./%`) |
 | `<leader>rx` | Make the current file executable (`chmod +x`) |
@@ -78,6 +77,10 @@ All keymaps are normal mode unless stated otherwise.
 | `<leader>ti` | Inlay hints (only when the LSP supports them) |
 | `<leader>tb` | Git blame on the current line |
 | `<leader>tm` | Markdown rendering |
+| `<leader>tw` | Line wrap |
+| `<leader>ts` | Spell check |
+| `<leader>tn` | Relative line numbers |
+| `<leader>tt` | Terminal split at the bottom (keeps the same shell between toggles) |
 
 ### Directory Buffer
 
@@ -111,6 +114,11 @@ Active in `directory` buffers, with netrw-style keys.
 | `<leader>fn` | Files in the Neovim config |
 | `<leader>/` | Fuzzy search current buffer |
 | `<leader>f/` | Live grep in open files |
+| `<leader>f.` | Files, including hidden files |
+| `<leader>fq` | Quickfix list |
+| `<leader>f:` | Command history |
+| `<leader>gf` | Git-tracked files |
+| `<leader>gc` | Git commits |
 
 ### LSP
 

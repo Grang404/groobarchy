@@ -21,8 +21,7 @@ vim.keymap.set("n", "<A-l>", "<C-w><C-k>", { desc = "Window up" })
 
 -- Buffer
 vim.keymap.set("n", "<leader>wq", ":bd<CR>:e .<CR>", { desc = "Quit to directory" })
-vim.keymap.set("n", "<leader>bn", ":bnext<CR>", { desc = "[B]uffer [N]ext" })
-vim.keymap.set("n", "<leader>bp", ":bprevious<CR>", { desc = "[B]uffer [P]revious" })
+-- Next/previous buffer: built-in ]b / [b
 vim.keymap.set("n", "<leader>bd", function()
 	local buf = vim.api.nvim_get_current_buf()
 	if vim.bo[buf].modified then
@@ -66,6 +65,38 @@ vim.keymap.set("n", "<leader>td", function()
 	vim.diagnostic.enable(vim.g.diagnostics_enabled)
 	vim.notify("Diagnostics: " .. (vim.g.diagnostics_enabled and "enabled" or "disabled"))
 end, { desc = "[T]oggle [D]iagnostics" })
+
+-- Toggle: window options
+local function toggle_option(lhs, option, label, desc)
+	vim.keymap.set("n", lhs, function()
+		vim.wo[option] = not vim.wo[option]
+		vim.notify(label .. ": " .. (vim.wo[option] and "enabled" or "disabled"))
+	end, { desc = desc })
+end
+toggle_option("<leader>tw", "wrap", "Wrap", "[T]oggle line [W]rap")
+toggle_option("<leader>ts", "spell", "Spell", "[T]oggle [S]pell check")
+toggle_option("<leader>tn", "relativenumber", "Relative numbers", "[T]oggle relative [N]umbers")
+
+-- Toggle: terminal split at the bottom. The terminal keeps running while
+-- hidden, so toggling it back shows the same shell.
+local term_buf
+vim.keymap.set("n", "<leader>tt", function()
+	if term_buf and vim.api.nvim_buf_is_valid(term_buf) then
+		local wins = vim.fn.win_findbuf(term_buf)
+		if #wins > 0 then
+			for _, win in ipairs(wins) do
+				pcall(vim.api.nvim_win_close, win, false)
+			end
+			return
+		end
+		vim.cmd("botright 12split")
+		vim.api.nvim_win_set_buf(0, term_buf)
+	else
+		vim.cmd("botright 12split | terminal")
+		term_buf = vim.api.nvim_get_current_buf()
+	end
+	vim.cmd.startinsert()
+end, { desc = "[T]oggle [T]erminal" })
 
 -- Execute current file
 vim.keymap.set("n", "<leader>rr", ":!./%<CR>", { desc = "[R]un [R]file" })
