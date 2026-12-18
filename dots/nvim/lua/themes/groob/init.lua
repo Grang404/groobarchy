@@ -1,6 +1,8 @@
 local c = require("themes.groob.colors")
-local cfg = require("themes.groob.config").config
 local M = {}
+
+-- Transparent background (let the terminal show through)
+local transparent = true
 
 local set_terminal_colors = function()
 	vim.g.terminal_color_0 = c.black
@@ -23,31 +25,23 @@ local set_terminal_colors = function()
 	vim.g.terminal_color_foreground = c.fg
 end
 
-local apply_highlights_overrides = function(highlights, overrides)
-	for name, val in pairs(overrides) do
-		if type(val) == "table" then
-			highlights[name] = val
-		end
-	end
-end
-
 local set_groups = function()
 	local highlights = {
-		["Comment"] = { fg = c.gray05, style = cfg.comment_style }, -- any comment
+		["Comment"] = { fg = c.gray05, italic = true }, -- any comment
 		["Constant"] = { fg = c.cyan }, -- any constant
 		["String"] = { fg = c.green }, -- a string constant: "this is a string"
 		["Character"] = { fg = c.green }, -- a character constant: 'c', '\n'
 		["Number"] = { fg = c.magenta }, -- a number constant: 234, 0xff
-		["Boolean"] = { fg = c.yellow, style = cfg.boolean_style }, -- a boolean constant: TRUE, false
+		["Boolean"] = { fg = c.yellow }, -- a boolean constant: TRUE, false
 		["Float"] = { fg = c.magenta }, -- a floating point constant: 2.3e10
-		["Identifier"] = { fg = c.fg, style = cfg.variable_style }, -- any variable name
-		["Function"] = { fg = c.white, style = cfg.function_style }, -- function name (also: methods for classes)
+		["Identifier"] = { fg = c.fg }, -- any variable name
+		["Function"] = { fg = c.white, bold = true }, -- function name (also: methods for classes)
 		["Statement"] = { fg = c.blue }, -- any statement
 		["Conditional"] = { fg = c.blue }, -- if, then, else, endif, switch, etc.
 		["Repeat"] = { fg = c.blue }, -- for, do, while, etc.
 		["Label"] = { fg = c.blue }, -- case, default, etc.
 		["Operator"] = { fg = c.yellow }, -- sizeof", "+", "*", etc.
-		["Keyword"] = { fg = c.blue, style = cfg.keyword_style }, -- any other keyword
+		["Keyword"] = { fg = c.blue }, -- any other keyword
 		["Exception"] = { fg = c.blue }, -- try, catch, throw
 		["PreProc"] = { fg = c.cyan }, -- generic Preprocessor
 		["Include"] = { fg = c.blue }, -- preprocessor #include
@@ -150,10 +144,10 @@ local set_groups = function()
 		["@markup.heading.6.markdown"] = { italic = false },
 
 		-- Tree sitter
-		["@boolean"] = { fg = c.yellow, style = cfg.boolean_style },
+		["@boolean"] = { fg = c.yellow },
 		["@constructor"] = { fg = c.gray06 },
 		["@constant.builtin"] = { fg = c.yellow },
-		["@keyword.function"] = { fg = c.cyan, style = cfg.function_style },
+		["@keyword.function"] = { fg = c.cyan, bold = true },
 		["@namespace"] = { fg = c.cyan, italic = true },
 		["@parameter"] = { fg = c.magenta },
 		["@property"] = { fg = c.gray07 },
@@ -161,7 +155,7 @@ local set_groups = function()
 		["@punctuation.delimiter"] = { fg = c.gray06 },
 		["@punctuation.bracket"] = { fg = c.gray06 },
 		["@punctuation.special"] = { fg = c.gray06 },
-		["@string.documentation"] = { fg = c.green, style = cfg.comment_style },
+		["@string.documentation"] = { fg = c.green, italic = true },
 		["@string.regex"] = { fg = c.blue },
 		["@string.escape"] = { fg = c.magenta },
 		["@symbol"] = { fg = c.yellow },
@@ -169,18 +163,14 @@ local set_groups = function()
 		["@tag.attribute"] = { fg = c.bright_blue, italic = true },
 		["@tag.delimiter"] = { fg = c.gray06 },
 		["@type.builtin"] = { fg = c.magenta },
-		["@variable"] = { fg = c.fg, style = cfg.variable_style },
-		["@variable.builtin"] = { fg = c.blue, style = cfg.variable_style },
+		["@variable"] = { fg = c.fg },
+		["@variable.builtin"] = { fg = c.blue },
 		["@variable.member"] = { fg = c.white },
-		["@variable.parameter"] = { fg = c.magenta, style = cfg.variable_style },
+		["@variable.parameter"] = { fg = c.magenta },
 		-- Tree sitter language specific overrides
 		["@constructor.javascript"] = { fg = c.cyan },
-		["@keyword.clojure"] = { fg = c.bright_cyan, style = cfg.keyword_style },
+		["@keyword.clojure"] = { fg = c.bright_cyan },
 
-		-- Treesitter Context
-		["TreesitterContext"] = { bg = c.gray01 },
-		["TreesitterContextBottom"] = { sp = c.gray03, underdotted = true },
-		["TreesitterContextLineNumber"] = { fg = c.gray04, bg = c.gray01 },
 
 		-- LSP Semantic Token Groups
 		["@lsp.type.boolean"] = { link = "@boolean" },
@@ -294,21 +284,6 @@ local set_groups = function()
 		["TelescopeMatching"] = { fg = c.yellow, underline = true },
 
 		-- Mini
-		["MiniClueNextKeyWithPostkeys"] = { fg = c.cyan },
-		["MiniFilesCursorLine"] = { bg = c.gray02, bold = true },
-		["MiniFilesTitleFocused"] = { fg = c.bright_green, bold = true },
-		["MiniMapNormal"] = { fg = c.gray04, bg = c.gray01 },
-		["MiniPickMatchRanges"] = { fg = c.cyan, bold = true },
-		["MiniPickMatchCurrent"] = { bg = c.gray02, bold = true },
-		["MiniPickMatchMarked"] = { bg = c.gray04 },
-		["MiniPickPrompt"] = { fg = c.blue, bold = true },
-		["MiniPickPromptPrefix"] = { fg = c.magenta, bold = true },
-		["MiniStarterInactive"] = { fg = c.gray04 },
-		["MiniStarterItemBullet"] = { fg = c.gray04, bold = true },
-		["MiniStarterItemPrefix"] = { fg = c.magenta, bold = true },
-		["MiniStarterQuery"] = { fg = c.cyan, bold = true },
-		["MiniStarterSection"] = { fg = c.blue, bold = true },
-		["MiniStarterHeader"] = { fg = c.red, bold = true },
 		["MiniStatuslineModeNormal"] = { fg = c.bg, bg = c.cyan, bold = true },
 		["MiniStatuslineModeInsert"] = { fg = c.bg, bg = c.blue, bold = true },
 		["MiniStatuslineModeVisual"] = { fg = c.bg, bg = c.magenta, bold = true },
@@ -319,13 +294,8 @@ local set_groups = function()
 		["MiniStatuslineFileinfo"] = { fg = c.gray06, bg = c.gray03 },
 		["MiniStatuslineDevinfo"] = { fg = c.gray06, bg = c.gray03 },
 		["MiniStatuslineFilename"] = { fg = c.white, bold = true },
-		["MiniTablineCurrent"] = { fg = c.blue, bg = c.bg, bold = true },
-		["MiniTablineFill"] = { bg = c.black },
-		["MiniTablineVisible"] = { fg = c.gray06, bg = c.black, bold = true },
-		["MiniTablineModifiedCurrent"] = { fg = c.black, bg = c.blue, bold = true },
-		["MiniTablineModifiedHidden"] = { fg = c.black, bg = c.gray05, bold = true },
-		["MiniTablineModifiedVisible"] = { fg = c.black, bg = c.gray06, bold = true },
-		["MiniTablineTabpagesection"] = { fg = c.black, bg = c.green, bold = true },
+
+		YankHighlight = { bg = c.magenta, fg = c.bg },
 	}
 
 	local transparent_highlights = {
@@ -346,36 +316,19 @@ local set_groups = function()
 		["TelescopePromptNormal"] = { fg = c.gray06, bg = c.none },
 		["TelescopePromptCounter"] = { fg = c.white, bg = c.none },
 		["TelescopeMatching"] = { fg = c.yellow, underline = true },
-
-		YankHighlight = { bg = c.magenta, fg = c.bg },
 	}
 
-	if cfg.transparent then
-		apply_highlights_overrides(highlights, transparent_highlights)
-	end
-
-	-- if the user has specified any overrides insert them into the highlight
-	-- table over any existing ones
-	if cfg.highlight_overrides and type(cfg.highlight_overrides) == "table" then
-		apply_highlights_overrides(highlights, cfg.highlight_overrides)
+	if transparent then
+		highlights = vim.tbl_extend("force", highlights, transparent_highlights)
 	end
 
 	for name, val in pairs(highlights) do
-		if val.style then
-			if type(val.style) == "table" then
-				val = vim.tbl_extend("force", val, val.style)
-			end
-			val.style = nil
-		end
 		vim.api.nvim_set_hl(0, name, val)
 	end
 end
 
 M.colorscheme = function()
-	vim.api.nvim_command("hi clear")
-	if vim.fn.exists("syntax_on") then
-		vim.api.nvim_command("syntax reset")
-	end
+	vim.cmd.highlight("clear")
 
 	vim.o.termguicolors = true
 	vim.g.colors_name = "groob"

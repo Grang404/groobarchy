@@ -1,8 +1,3 @@
-vim.api.nvim_create_user_command("InspectHighlight", function()
-	local cursorline_hl = vim.api.nvim_get_hl(0, { name = "CursorLine" })
-	print(vim.inspect(cursorline_hl))
-end, {})
-
 -- Highlight when yanking text
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
