@@ -1,3 +1,5 @@
+local M = {}
+
 -- Clear search highlights
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
@@ -14,8 +16,6 @@ vim.keymap.set("n", "<A-l>", "<C-w><C-k>", { desc = "Window up" })
 vim.keymap.set("n", "<leader>wq", ":bd<CR>:e .<CR>", { desc = "Quit to directory" })
 vim.keymap.set("n", "<leader>bn", ":bnext<CR>", { desc = "[B]uffer [N]ext" })
 vim.keymap.set("n", "<leader>bp", ":bprevious<CR>", { desc = "[B]uffer [P]revious" })
-
-vim.keymap.set("n", "<leader>e", vim.cmd.Ex)
 
 -- Terminal
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
@@ -43,8 +43,80 @@ vim.keymap.set("n", "<leader>td", function()
 end, { desc = "[T]oggle [D]iagnostics" })
 
 -- Execute current file
-
 vim.keymap.set("n", "<leader>rr", ":!./%<CR>", { desc = "[R]un [R]file" })
+
+------------------------------------------------------------------------
+-- DIRECTORY (dir.lua, netrw-style keys)
+------------------------------------------------------------------------
+
+local function entry(buf)
+	local dir = vim.api.nvim_buf_get_name(buf)
+	local name = vim.api.nvim_get_current_line():gsub("/$", "")
+	return vim.fs.joinpath(dir, name), dir, name
+end
+
+local function reload()
+	vim.api.nvim_feedkeys(vim.keycode("<Plug>(nvim-dir-reload)"), "m", false)
+end
+
+vim.keymap.set("n", "<leader>e", function()
+	vim.cmd.edit(vim.fn.fnameescape(vim.fn.expand("%:p:h")))
+end, { desc = "Open dir of current file (like :Ex)" })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "directory",
+	callback = function(args)
+		local buf = args.buf
+		local function map(lhs, rhs, desc)
+			vim.keymap.set("n", lhs, rhs, { buffer = buf, desc = desc })
+		end
+
+		map("-", "<Plug>(nvim-dir-up)", "Parent dir")
+		map("o", "<Plug>(nvim-dir-split)", "Open in split")
+		map("v", "<Plug>(nvim-dir-vsplit)", "Open in vsplit")
+		map("<C-l>", reload, "Refresh")
+
+		map("%", function()
+			local _, dir = entry(buf)
+			vim.ui.input({ prompt = "New file: " }, function(name)
+				if name and name ~= "" then
+					vim.cmd.edit(vim.fn.fnameescape(vim.fs.joinpath(dir, name)))
+				end
+			end)
+		end, "New file")
+
+		map("d", function()
+			local _, dir = entry(buf)
+			vim.ui.input({ prompt = "New directory: " }, function(name)
+				if name and name ~= "" then
+					vim.fn.mkdir(vim.fs.joinpath(dir, name), "p")
+					reload()
+				end
+			end)
+		end, "New directory")
+
+		map("R", function()
+			local path, dir, name = entry(buf)
+			vim.ui.input({ prompt = "Rename to: ", default = name }, function(new)
+				if new and new ~= "" and new ~= name then
+					local ok, err = vim.uv.fs_rename(path, vim.fs.joinpath(dir, new))
+					if not ok then
+						vim.notify(err, vim.log.levels.ERROR)
+					end
+					reload()
+				end
+			end)
+		end, "Rename")
+
+		map("D", function()
+			local path, _, name = entry(buf)
+			if vim.fn.confirm("Delete " .. name .. "?", "&Yes\n&No", 2) == 1 then
+				vim.fs.rm(path, { recursive = true, force = true })
+				reload()
+			end
+		end, "Delete")
+	end,
+})
 
 ------------------------------------------------------------------------
 -- TELESCOPE
@@ -107,7 +179,7 @@ function setup_lsp_keymaps(event)
 	-- Diagnostics
 	map("<leader>cq", vim.diagnostic.setloclist, "[C]ode [Q]uickfix list")
 	map("<leader>cd", vim.diagnostic.open_float, "[C]ode [D]iagnostics float")
-	map("<leader>ce", function()
+	map("<leader>cy", function()
 		local diags = vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 })
 		if #diags > 0 then
 			vim.fn.setreg("+", diags[1].message)
@@ -115,7 +187,7 @@ function setup_lsp_keymaps(event)
 		else
 			vim.notify("No diagnostic on line", vim.log.levels.WARN)
 		end
-	end, "[C]ode [E]rror yank")
+	end, "[C]ode [Y]ank")
 
 	-- Toggle: inlay hints (LSP capability check)
 	local client = vim.lsp.get_client_by_id(event.data.client_id)
@@ -205,18 +277,14 @@ function setup_harpoon_keymaps()
 end
 
 ------------------------------------------------------------------------
--- COLORIZER (stub — setup_colorizer_keymaps kept for lazy.lua compat)
+-- COLORIZER (stub, kept for lazy.lua compat)
 ------------------------------------------------------------------------
 
-function setup_colorizer_keymaps()
-	-- Keymap is defined globally above; this is a no-op kept for API compat.
-end
+function setup_colorizer_keymaps() end
 
 ------------------------------------------------------------------------
 -- WHICH-KEY SPEC
 ------------------------------------------------------------------------
-
-local M = {}
 
 M.which_key_spec = {
 	{ "<leader>c", group = "[C]ode", mode = { "n", "x" } },
@@ -232,15 +300,10 @@ M.which_key_spec = {
 	{ "<leader>q", hidden = true },
 	{ "<leader>n", hidden = true },
 	{ "<leader>p", hidden = true },
-	{ "<leader>1", hidden = true },
-	{ "<leader>2", hidden = true },
-	{ "<leader>3", hidden = true },
-	{ "<leader>4", hidden = true },
-	{ "<leader>5", hidden = true },
-	{ "<leader>6", hidden = true },
-	{ "<leader>7", hidden = true },
-	{ "<leader>8", hidden = true },
-	{ "<leader>9", hidden = true },
 }
+
+for i = 1, 9 do
+	table.insert(M.which_key_spec, { "<leader>" .. i, hidden = true })
+end
 
 return M

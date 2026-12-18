@@ -1,3 +1,5 @@
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
 vim.g.format_on_save = true
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
