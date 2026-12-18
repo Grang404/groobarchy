@@ -40,6 +40,8 @@ All keymaps are normal mode unless stated otherwise.
 | Key | Action |
 |---|---|
 | `<Esc>` | Clear search highlight |
+| `<leader>m` | Exit multicursor |
+| `<C-l>` | Does nothing |
 | `<leader>sv` | Vertical split |
 | `<leader>sh` | Horizontal split |
 | `<leader>se` | Make all splits equal size |
@@ -91,7 +93,7 @@ Active in `directory` buffers, with netrw-style keys.
 | `-` | Parent directory |
 | `o` | Open in split |
 | `v` | Open in vertical split |
-| `<C-l>` | Refresh |
+| `r` | Refresh |
 | `%` | New file |
 | `d` | New directory |
 | `R` | Rename |
@@ -174,7 +176,7 @@ Set when a language server attaches to the buffer.
 | `<S-CR>` | Confirm |
 | `<C-Space>` | Open completion menu |
 | `<C-b>` / `<C-f>` | Scroll documentation |
-| `<C-l>` | Expand snippet or jump to next placeholder |
+| `<C-j>` | Expand snippet or jump to next placeholder |
 | `<C-h>` | Jump to previous placeholder |
 
 ### Text Editing (mini.nvim)

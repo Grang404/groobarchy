@@ -1,6 +1,14 @@
 -- Clear search highlights
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
+-- Ctrl-L does nothing (overrides the Neovim default)
+vim.keymap.set("n", "<C-l>", "<Nop>")
+
+-- Exit multicursor (replaces the Ctrl-L default)
+vim.keymap.set("n", "<leader>m", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Exit [M]ulticursor" })
+
 -- Splits
 vim.keymap.set("n", "<leader>sv", ":vsplit<CR>", { desc = "[S]plit [V]ertical" })
 vim.keymap.set("n", "<leader>sh", ":split<CR>", { desc = "[S]plit [H]orizontal" })
@@ -141,7 +149,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		map("-", "<Plug>(nvim-dir-up)", "Parent dir")
 		map("o", "<Plug>(nvim-dir-split)", "Open in split")
 		map("v", "<Plug>(nvim-dir-vsplit)", "Open in vsplit")
-		map("<C-l>", reload, "Refresh")
+		map("r", reload, "Refresh")
 
 		map("%", function()
 			local _, dir = entry(buf)
