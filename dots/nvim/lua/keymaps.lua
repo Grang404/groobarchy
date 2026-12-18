@@ -8,8 +8,8 @@ vim.keymap.set("n", "<leader>se", "<C-w>=", { desc = "[S]plits [E]qual size" })
 vim.keymap.set("n", "<leader>sc", "<C-w>c", { desc = "[S]plit [C]lose" })
 
 -- Resize splits
-vim.keymap.set("n", "<A-Left>", "<cmd>vertical resize -2<CR>", { desc = "Split narrower" })
-vim.keymap.set("n", "<A-Right>", "<cmd>vertical resize +2<CR>", { desc = "Split wider" })
+vim.keymap.set("n", "<A-Left>", "<cmd>vertical resize +2<CR>", { desc = "Split wider" })
+vim.keymap.set("n", "<A-Right>", "<cmd>vertical resize -2<CR>", { desc = "Split narrower" })
 vim.keymap.set("n", "<A-Up>", "<cmd>resize +2<CR>", { desc = "Split taller" })
 vim.keymap.set("n", "<A-Down>", "<cmd>resize -2<CR>", { desc = "Split shorter" })
 
