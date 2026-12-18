@@ -1,5 +1,6 @@
 require("options")
 require("theme")
 require("keymaps")
+require("groobdir")
 require("autocmds")
 require("plugins")
