@@ -41,13 +41,19 @@ All keymaps are normal mode unless stated otherwise.
 |---|---|
 | `<Esc>` | Clear search highlight |
 | `<leader>sv` | Vertical split |
+| `<leader>sh` | Horizontal split |
+| `<leader>se` | Make all splits equal size |
+| `<leader>sc` | Close the current split |
 | `<A-j>` | Window left |
 | `<A-k>` | Window right |
 | `<A-h>` | Window down |
 | `<A-l>` | Window up |
+| `<A-Left>` / `<A-Right>` | Make the split narrower / wider |
+| `<A-Up>` / `<A-Down>` | Make the split taller / shorter |
 | `<leader>wq` | Close buffer and open the current directory |
 | `<leader>bn` | Next buffer |
 | `<leader>bp` | Previous buffer |
+| `<leader>bd` | Delete the buffer but keep the split open |
 | `<leader>rr` | Run the current file (`./%`) |
 | `<leader>rx` | Make the current file executable (`chmod +x`) |
 | `<leader>e` | Open the directory of the current file |

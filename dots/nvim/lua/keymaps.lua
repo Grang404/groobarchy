@@ -1,8 +1,17 @@
 -- Clear search highlights
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
--- Vertical split
+-- Splits
 vim.keymap.set("n", "<leader>sv", ":vsplit<CR>", { desc = "[S]plit [V]ertical" })
+vim.keymap.set("n", "<leader>sh", ":split<CR>", { desc = "[S]plit [H]orizontal" })
+vim.keymap.set("n", "<leader>se", "<C-w>=", { desc = "[S]plits [E]qual size" })
+vim.keymap.set("n", "<leader>sc", "<C-w>c", { desc = "[S]plit [C]lose" })
+
+-- Resize splits
+vim.keymap.set("n", "<A-Left>", "<cmd>vertical resize -2<CR>", { desc = "Split narrower" })
+vim.keymap.set("n", "<A-Right>", "<cmd>vertical resize +2<CR>", { desc = "Split wider" })
+vim.keymap.set("n", "<A-Up>", "<cmd>resize +2<CR>", { desc = "Split taller" })
+vim.keymap.set("n", "<A-Down>", "<cmd>resize -2<CR>", { desc = "Split shorter" })
 
 -- Window navigation
 vim.keymap.set("n", "<A-j>", "<C-w><C-h>", { desc = "Window left" })
@@ -14,6 +23,24 @@ vim.keymap.set("n", "<A-l>", "<C-w><C-k>", { desc = "Window up" })
 vim.keymap.set("n", "<leader>wq", ":bd<CR>:e .<CR>", { desc = "Quit to directory" })
 vim.keymap.set("n", "<leader>bn", ":bnext<CR>", { desc = "[B]uffer [N]ext" })
 vim.keymap.set("n", "<leader>bp", ":bprevious<CR>", { desc = "[B]uffer [P]revious" })
+vim.keymap.set("n", "<leader>bd", function()
+	local buf = vim.api.nvim_get_current_buf()
+	if vim.bo[buf].modified then
+		vim.notify("Buffer has unsaved changes", vim.log.levels.WARN)
+		return
+	end
+	-- Show another buffer in every window that has this one open, so no
+	-- split closes when it is deleted
+	for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+		vim.api.nvim_win_call(win, function()
+			vim.cmd.bprevious()
+			if vim.api.nvim_get_current_buf() == buf then
+				vim.cmd.enew()
+			end
+		end)
+	end
+	vim.cmd.bdelete(buf)
+end, { desc = "[B]uffer [D]elete, keep split" })
 
 -- Terminal
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
