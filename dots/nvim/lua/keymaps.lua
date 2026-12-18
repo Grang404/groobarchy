@@ -59,7 +59,7 @@ end
 
 vim.keymap.set("n", "<leader>e", function()
 	vim.cmd.edit(vim.fn.fnameescape(vim.fn.expand("%:p:h")))
-end, { desc = "Open dir of current file (like :Ex)" })
+end, { desc = "Explorer" })
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "directory",
