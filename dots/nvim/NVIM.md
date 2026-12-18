@@ -49,9 +49,18 @@ All keymaps are normal mode unless stated otherwise.
 | `<leader>bn` | Next buffer |
 | `<leader>bp` | Previous buffer |
 | `<leader>rr` | Run the current file (`./%`) |
+| `<leader>rx` | Make the current file executable (`chmod +x`) |
 | `<leader>e` | Open the directory of the current file |
 | `<Esc><Esc>` | Exit terminal mode (terminal mode) |
 | `<leader>F` | Format buffer (`conform.nvim`) |
+
+### Editing
+
+| Key | Action |
+|---|---|
+| `<` / `>` | Indent left / right and keep the selection (visual mode) |
+| `<leader>P` | Paste over the selection without overwriting the clipboard (visual mode) |
+| `<leader>cr` | Search and replace the word under the cursor in the whole file |
 
 ### Toggles
 

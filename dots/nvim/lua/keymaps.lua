@@ -42,6 +42,17 @@ end, { desc = "[T]oggle [D]iagnostics" })
 
 -- Execute current file
 vim.keymap.set("n", "<leader>rr", ":!./%<CR>", { desc = "[R]un [R]file" })
+vim.keymap.set("n", "<leader>rx", "<cmd>!chmod +x %<CR>", { desc = "[R]un: make e[X]ecutable" })
+
+-- Indent in visual mode without losing the selection
+vim.keymap.set("x", "<", "<gv", { desc = "Indent left" })
+vim.keymap.set("x", ">", ">gv", { desc = "Indent right" })
+
+-- Paste over a selection without overwriting the clipboard
+vim.keymap.set("x", "<leader>P", [["_dP]], { desc = "[P]aste, keep clipboard" })
+
+-- Search and replace the word under the cursor
+vim.keymap.set("n", "<leader>cr", [[:%s/\<<C-r><C-w>\>//gI<Left><Left><Left>]], { desc = "[C]ode [R]eplace word" })
 
 ------------------------------------------------------------------------
 -- DIRECTORY (dir.lua, netrw-style keys)
