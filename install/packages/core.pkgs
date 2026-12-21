@@ -17,6 +17,8 @@ wtype
 xdg-desktop-portal-hyprland
 xdg-utils
 zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
 awww
 rofi
 cmake
