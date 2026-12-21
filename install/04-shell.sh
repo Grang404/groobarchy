@@ -25,8 +25,6 @@ clone_if_missing() {
 	fi
 }
 
-clone_if_missing https://github.com/zsh-users/zsh-autosuggestions "$PLUGINS_DIR/zsh-autosuggestions"
-clone_if_missing https://github.com/zsh-users/zsh-syntax-highlighting "$PLUGINS_DIR/zsh-syntax-highlighting"
 clone_if_missing https://github.com/romkatv/powerlevel10k "$THEMES_DIR/powerlevel10k"
 
 if chsh -s /usr/bin/zsh "$SUDO_USER"; then

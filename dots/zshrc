@@ -38,14 +38,6 @@ fi
 # Load powerlevel10k theme
 source "$GROOB_ZSH/themes/powerlevel10k/powerlevel10k.zsh-theme"
 
-# Load zsh plugins
-source "$GROOB_ZSH/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "$GROOB_ZSH/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-
-# Load custom syntax highlighting styles (MUST come after zsh-syntax-highlighting)
-source "$GROOB_ZSH/highlight_styles.zsh"
-
-
 # Enable and configure completions
 autoload -Uz compinit
 compinit
@@ -133,3 +125,11 @@ mkslug() {
 
 
 export MANPAGER="nvim +Man!"
+
+
+# Load zsh plugins
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Load custom syntax highlighting styles (MUST come after zsh-syntax-highlighting)
+source "$GROOB_ZSH/highlight_styles.zsh"
