@@ -38,6 +38,8 @@ typeset -g GROOB_GITSTATUS_DIR=${GROOB_GITSTATUS_DIR:-${${(%):-%x}:A:h}/powerlev
 # ── Setup ─────────────────────────────────────────────────────────────────────
 
 zmodload zsh/datetime                      # provides $EPOCHREALTIME
+zmodload zsh/zle                           # the line editor; add-zle-hook-widget silently
+                                           # does nothing if this is not loaded yet
 autoload -Uz add-zsh-hook add-zle-hook-widget
 setopt prompt_subst                        # expand ${variables} inside PROMPT
 export VIRTUAL_ENV_DISABLE_PROMPT=1        # stop venv's activate script editing PROMPT
