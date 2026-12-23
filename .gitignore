@@ -3,3 +3,4 @@ dots/zsh/plugins/
 dots/zsh/themes/powerlevel10k
 logs/
 TODO.md
+*.zwc
