@@ -36,6 +36,11 @@ typeset -g _groob_top= _groob_bottom= _groob_short=
 typeset -gi _groob_status=0
 typeset -ga _groob_pipestatus=(0)
 
+# user@host in front of the path, but only over SSH (sshd sets $SSH_CONNECTION).
+# Worked out once here, because it cannot change while the shell is running.
+typeset -g _groob_host=
+[[ -n $SSH_CONNECTION ]] && _groob_host="%F{white}${(%):-%n@%m} "
+
 # ==================== Segments ====================
 # Each one puts its text in $REPLY, or leaves it empty to show nothing.
 # (Returning through a variable avoids $(...), which starts a slow subprocess.)
@@ -150,7 +155,7 @@ _groob_render() {
   # Full path first; if the line does not fit the terminal, the short one.
   for style in full short; do
     _groob_path $style
-    _groob_top="%F{white}╭─ $REPLY$rest%f"
+    _groob_top="%F{white}╭─ $_groob_host$REPLY$rest%f"
     _groob_width $_groob_top
     (( REPLY <= COLUMNS )) && break
   done
