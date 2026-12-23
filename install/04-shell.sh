@@ -2,11 +2,6 @@
 
 source "$GROOB_DIR/install/core.sh"
 
-PLUGINS_DIR="$GROOB_DIR/dots/zsh/plugins"
-THEMES_DIR="$GROOB_DIR/dots/zsh/themes"
-
-mkdir -p "$PLUGINS_DIR" "$THEMES_DIR"
-
 clone_if_missing() {
 	local url=$1
 	local dest=$2
@@ -25,7 +20,7 @@ clone_if_missing() {
 	fi
 }
 
-clone_if_missing https://github.com/romkatv/powerlevel10k "$THEMES_DIR/powerlevel10k"
+clone_if_missing https://github.com/romkatv/gitstatus.git "$USER_HOME/.config/groobarchy/"
 
 if chsh -s /usr/bin/zsh "$SUDO_USER"; then
 	print_success "zsh configured"
