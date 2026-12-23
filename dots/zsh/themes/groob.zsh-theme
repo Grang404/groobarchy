@@ -1,7 +1,7 @@
 # groob: a small two-line prompt.
 #
-#   ╭─ ~/dev/flebop/media/avatars  dev !1              ✘ 1|0 12s  flebop ─╮
-#   ╰─$                                                                   ─╯
+#   ╭─ ~/dev/flebop/media/avatars  dev !1  flebop ✘ 1|0 12s
+#   ╰─$
 #
 # How it flows:
 #
@@ -33,7 +33,7 @@ typeset -g GROOB_BRANCH_ICON=$'\uf418'     # Nerd Font icons
 typeset -g GROOB_VENV_ICON=$'\ue73c'
 
 # ${(%):-%x} is the path of this file, :A makes it absolute.
-typeset -g GROOB_GITSTATUS_DIR=${GROOB_GITSTATUS_DIR:-${${(%):-%x}:A:h}/themes/powerlevel10k/gitstatus}
+typeset -g GROOB_GITSTATUS_DIR=${GROOB_GITSTATUS_DIR:-${${(%):-%x}:A:h}/powerlevel10k/gitstatus}
 
 # ── Setup ─────────────────────────────────────────────────────────────────────
 
@@ -144,48 +144,38 @@ _groob_venv() {
 # Puts the on-screen width of prompt string $1 in $REPLY, ignoring colour codes.
 _groob_width() {
   local plain=${1//\%\%/x}                 # %% prints as one character
-  plain=${plain//\%F\{[a-z]#\}/}           # drop %F{colour}; [a-z]# is like regex [a-z]*
+  plain=${plain//\%(f|F\{[a-z]#\})/}      # drop %f and %F{colour}; [a-z]# is like regex [a-z]*
   REPLY=${(m)#plain}                       # (m) counts columns, so wide characters are 2
 }
 
 # Rebuilds the prompt from what precmd collected. Safe to call at any time.
 _groob_render() {
   emulate -L zsh -o extended_glob          # known options, only inside this function
-  local REPLY segment left right
-  local -i room gap
+  local REPLY segment style rest
 
-  for segment in _groob_exit _groob_time _groob_venv; do
+  # Everything after the path. Reorder this list to reorder the prompt.
+  rest=${_groob_git:+ $_groob_git}         # a space plus git, unless empty
+  for segment in _groob_venv _groob_exit _groob_time; do
     $segment
-    right+=${REPLY:+$REPLY }               # add it plus a space, unless empty
+    rest+=${REPLY:+ $REPLY}
   done
-  right+='%F{white}─╮'
 
-  # Zsh keeps the last column free on line 2, so line 1 must do the same.
-  room=$(( COLUMNS - ${ZLE_RPROMPT_INDENT:-1} ))
-  _groob_width $right; room=$(( room - REPLY ))
-
-  # Full path first; if that does not fit, the short one.
-  local style
+  # Full path first; if the line does not fit the terminal, the short one.
   for style in full short; do
     _groob_path $style
-    left="%F{white}╭─ $REPLY${_groob_git:+ $_groob_git}"
-    _groob_width $left; gap=$(( room - REPLY ))
-    (( gap >= 1 )) && break
+    _groob_top="%F{white}╭─ $REPLY$rest%f"
+    _groob_width $_groob_top
+    (( REPLY <= COLUMNS )) && break
   done
-  # Still does not fit: give up on the right side.
-  (( gap >= 1 )) || { right=; gap=0 }
 
   local char='%F{cyan}$'
   (( _groob_status )) && char='%F{red}$'
-
-  _groob_top="$left${(l:gap:: :)}$right%f"   # (l:gap:: :) makes $gap spaces
   _groob_bottom="%F{white}╰─$char%f "
   _groob_short="$char%f "
 
   # Single quotes on purpose: PROMPT refers to the variables instead of containing
   # their text. Otherwise prompt_subst would run a branch named '$(rm -rf ~)'.
   PROMPT='${_groob_top}'$'\n''${_groob_bottom}'
-  RPROMPT='%F{white}─╯%f'
 }
 
 # Makes zsh draw PROMPT again. Only works while you are at the prompt.
@@ -238,7 +228,7 @@ _groob_git_late() {
 
 # Transient prompt: replace the prompt you just used with a bare $.
 _groob_transient() {
-  PROMPT='${_groob_short}' RPROMPT=
+  PROMPT='${_groob_short}'
   _groob_redraw
 }
 
@@ -253,7 +243,7 @@ TRAPINT() {
   return $(( 128 + $1 ))
 }
 
-# Terminal resized: the gap between left and right changes.
+# Terminal resized: the path may need to be shorter, or can be full again.
 TRAPWINCH() {
   zle && { _groob_render; _groob_redraw }
 }
