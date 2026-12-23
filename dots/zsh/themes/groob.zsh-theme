@@ -87,7 +87,7 @@ _groob_git_text() {
   return 0
 }
 
-# Pipelines show every code (✘ 1|0|1), signals show their name (✘ KILL).
+# Pipelines show every code, signals show their name.
 # A plain failure shows nothing here: it only turns the $ red.
 _groob_exit() {
   REPLY=
@@ -102,7 +102,7 @@ _groob_exit() {
   done
 
   local text=${(j:|:)codes}                # join with |
-  (( _groob_status )) && REPLY="%F{red}✘ $text" || REPLY="%F{green}✔ $text"
+  (( _groob_status )) && REPLY="%F{red}$text" || REPLY="%F{green}$text"
 }
 
 _groob_time() {
