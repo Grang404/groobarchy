@@ -31,12 +31,6 @@ setopt NONOMATCH            # hide error message if there is no match for the pa
 setopt NUMERICGLOBSORT      # sort filenames numerically when it makes sense
 setopt PROMPTSUBST          # enable command substitution in prompt
 
-# if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-#   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-# fi
-
-# Load powerlevel10k theme
-# source "$GROOB_ZSH/themes/powerlevel10k/powerlevel10k.zsh-theme"
 source "$GROOB_ZSH/themes/groob.zsh-theme"
 
 # Enable and configure completions
@@ -130,19 +124,13 @@ mkcd() {
   mkdir -p "$1" && cd "$1"
 }
 
-
 v() { nvim "${1:-.}"; }
 
 mkslug() {
     echo "$1" | tr '[:upper:]' '[:lower:]' | tr ' ' '_' | xargs mkdir
 }
 
-# # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-# [[ -f "$HOME/.p10k.zsh" ]] && source "$HOME/.p10k.zsh"
-
-
 export MANPAGER="nvim +Man!"
-
 
 # Load zsh plugins
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh

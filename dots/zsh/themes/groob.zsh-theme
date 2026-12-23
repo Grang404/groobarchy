@@ -1,17 +1,4 @@
-# groob: a small two-line prompt.
-#
-#   ╭─ ~/dev/flebop/media/avatars  dev !1  flebop ✘ 1|0 12s
-#   ╰─$
-#
-# How it flows:
-#
-#   you press Enter ─> line-finish   shrink the old prompt to just "$" (transient)
-#                   ─> preexec       note the start time
-#   command runs
-#   command ends    ─> precmd        collect exit code, duration and git status,
-#                                    then _groob_render builds the new prompt
-#
-# Zsh-isms used in here:
+# Note to self zsh-isms used in here:
 #
 #   %F{red} / %f      start / stop a colour, inside a prompt string
 #   %%                a literal % inside a prompt string
@@ -23,7 +10,7 @@
 #   (( ... ))         arithmetic; true when the result is not 0
 #   typeset -g        set a global variable from inside a function
 
-# ── Settings ──────────────────────────────────────────────────────────────────
+# ==================== Settings ====================
 
 typeset -g GROOB_SLOW_SECONDS=3            # show the duration from this many seconds
 typeset -g GROOB_GIT_WAIT=0.05             # wait this long for git, then draw without it
@@ -33,9 +20,9 @@ typeset -g GROOB_BRANCH_ICON=$'\uf418'     # Nerd Font icons
 typeset -g GROOB_VENV_ICON=$'\ue73c'
 
 # ${(%):-%x} is the path of this file, :A makes it absolute.
-typeset -g GROOB_GITSTATUS_DIR=${GROOB_GITSTATUS_DIR:-${${(%):-%x}:A:h}/powerlevel10k/gitstatus}
+typeset -g GROOB_GITSTATUS_DIR=${GROOB_GITSTATUS_DIR:-"$HOME/.config/groobarchy/gitstatus/"}
 
-# ── Setup ─────────────────────────────────────────────────────────────────────
+# ==================== Setup ====================
 
 zmodload zsh/datetime                      # provides $EPOCHREALTIME
 zmodload zsh/zle                           # the line editor; add-zle-hook-widget silently
@@ -49,12 +36,10 @@ typeset -g _groob_top= _groob_bottom= _groob_short=
 typeset -gi _groob_status=0
 typeset -ga _groob_pipestatus=(0)
 
-# ── Segments ──────────────────────────────────────────────────────────────────
+# ==================== Segments ====================
 # Each one puts its text in $REPLY, or leaves it empty to show nothing.
 # (Returning through a variable avoids $(...), which starts a slow subprocess.)
 
-# First folder, last folder and project roots are magenta, the rest blue.
-# With "short" as argument, blue folders are cut to one letter.
 _groob_path() {
   REPLY=
   local shown=${(%):-%~}                   # current directory, with ~ for home
@@ -141,7 +126,7 @@ _groob_venv() {
   REPLY="%F{cyan}$GROOB_VENV_ICON ${name//\%/%%}"
 }
 
-# ── Drawing ───────────────────────────────────────────────────────────────────
+# ==================== Drawing ====================
 
 # Puts the on-screen width of prompt string $1 in $REPLY, ignoring colour codes.
 _groob_width() {
@@ -186,7 +171,7 @@ _groob_redraw() {
   zle && zle reset-prompt
 }
 
-# ── Events ────────────────────────────────────────────────────────────────────
+# ==================== Events ====================
 
 _groob_preexec() { _groob_start=$EPOCHREALTIME }
 
@@ -250,13 +235,12 @@ TRAPWINCH() {
   zle && { _groob_render; _groob_redraw }
 }
 
-# ── gitstatus ─────────────────────────────────────────────────────────────────
-# A background program that answers "what is the git status?" much faster than git.
+# ==================== gitstatus ====================
 # The first start downloads it to ~/.cache/gitstatus. -1 means "count without limit".
 
 if [[ -r $GROOB_GITSTATUS_DIR/gitstatus.plugin.zsh ]]; then
   source $GROOB_GITSTATUS_DIR/gitstatus.plugin.zsh
   gitstatus_stop GROOB && gitstatus_start -s -1 -u -1 -c -1 -d -1 GROOB
 else
-  print -u2 "groob: no gitstatus in $GROOB_GITSTATUS_DIR, git info is off"
+  print -u2 "no gitstatus in $GROOB_GITSTATUS_DIR, git info is off"
 fi
