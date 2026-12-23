@@ -20,7 +20,7 @@ clone_if_missing() {
 	fi
 }
 
-clone_if_missing https://github.com/romkatv/gitstatus.git "$USER_HOME/.config/groobarchy/"
+clone_if_missing https://github.com/romkatv/gitstatus.git "$USER_HOME/.config/groobarchy/gitstatus"
 
 if chsh -s /usr/bin/zsh "$SUDO_USER"; then
 	print_success "zsh configured"
