@@ -229,11 +229,15 @@ add-zsh-hook precmd  _groob_precmd
 add-zle-hook-widget line-finish _groob_transient
 
 # Ctrl-C skips line-finish, so shrink the prompt here too.
-# Returning 128+signal tells zsh to carry on with the normal interrupt.
-TRAPINT() {
-  zle && _groob_transient && zle -R        # -R: draw now, while the typed text still exists
+# zle -R draws right away, while the typed text still exists. Returning 128+signal
+# tells zsh to carry on with the normal interrupt.
+#
+# eval on purpose. Tab completion swaps TRAPINT for its own and puts ours back after,
+# but zsh 5.9 corrupts it if it came from a zcompiled file. eval keeps it out of the .zwc.
+eval 'TRAPINT() {
+  zle && _groob_transient && zle -R
   return $(( 128 + $1 ))
-}
+}'
 
 # Terminal resized: the path may need to be shorter, or can be full again.
 TRAPWINCH() {
