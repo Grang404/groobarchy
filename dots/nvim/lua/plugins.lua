@@ -572,6 +572,7 @@ require("lazy").setup({
 				min_width = 0,
 			},
 			bullet = { left_pad = 2 },
+			latex = { enabled = false },
 		},
 		keys = {
 			{

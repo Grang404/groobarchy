@@ -27,6 +27,9 @@ vim.keymap.set("n", "<A-k>", "<C-w><C-l>", { desc = "Window right" })
 vim.keymap.set("n", "<A-h>", "<C-w><C-j>", { desc = "Window down" })
 vim.keymap.set("n", "<A-l>", "<C-w><C-k>", { desc = "Window up" })
 
+-- Terminal
+vim.keymap.set("t", "<A-k>", "<cmd>wincmd k<cr>", { desc = "Window up from terminal" })
+
 -- Buffer
 vim.keymap.set("n", "<leader>wq", ":bd<CR>:e .<CR>", { desc = "Quit to directory" })
 -- Next/previous buffer: built-in ]b / [b
