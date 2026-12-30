@@ -1,0 +1,3 @@
+set replaygain=track
+set replaygain_limit=true
+set replaygain_preamp=6
