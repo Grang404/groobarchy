@@ -60,3 +60,11 @@ hl.bind("CONTROL + SHIFT + L", hl.dsp.window.move({ direction = "down" })) -- Mo
 
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true }) -- Drag Window
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true }) -- Resize Window
+
+-- Media Controls
+-- KEYBIND: Next Track
+hl.bind("CONTROL + SUPER + B", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+-- KEYBIND: Previous Track
+hl.bind("CONTROL + SUPER + Z", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-- KEYBIND: Play/Pause
+hl.bind("CONTROL + SUPER + SPACE", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
