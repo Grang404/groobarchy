@@ -543,6 +543,7 @@ require("lazy").setup({
 	-- Markdown rendering
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
+		ft = "markdown",
 		dependencies = { "nvim-treesitter/nvim-treesitter", "echasnovski/mini.nvim" },
 		opts = {
 			heading = {
