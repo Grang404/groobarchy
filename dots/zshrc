@@ -118,7 +118,7 @@ alias glg='git log --oneline --graph --decorate --all'
 alias glast='git log -1 HEAD --stat'
 alias gunstage='git restore --staged'
 alias gundo='git reset --soft HEAD~1'
-alias gpf='git push'
+alias gps='git push'
 alias gpl='git pull --rebase'
 
 mkcd() {
