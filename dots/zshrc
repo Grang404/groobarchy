@@ -96,13 +96,14 @@ alias scratch='nvim /tmp/scratch.md'
 alias hg='history 1 | grep'
 alias sdn='shutdown now'
 alias rcp='rsync -ah --progress'
-alias gbp='~/dev/scripts/backup/backup.sh'
 alias del='trash-put'
 
-alias ls='eza'
-alias ll='eza -lgF'
-alias la='eza -A'
-alias l="eza -1"
+if command -v eza >/dev/null 2>&1; then
+    alias ls='eza'
+    alias ll='eza -lgF'
+    alias la='eza -A'
+    alias l="eza -1"
+fi
 
 alias gst='git status -sb'
 alias gco='git checkout'
